@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>10 題問答</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <style>
+    body { font-family: sans-serif; background:#f5f5f5; padding:20px; }
+    .box { max-width:600px; margin:auto; background:#fff; padding:20px; border-radius:12px; }
+    h1 { font-size:22px; }
+    .q { margin-bottom:20px; }
+    label { display:block; margin:6px 0; cursor:pointer; }
+    .correct { color: green; }
+    .wrong { color: red; }
+    button { width:100%; padding:12px; font-size:16px; border:none; border-radius:8px; background:#000; color:#fff; }
+  </style>
+</head>
+<body>
+
+<div class="box" id="app"></div>
+
+<script>
+const questions = [
+  { q:"你最喜歡什麼？", options:["貓","狗","豬"], answer:"B" },
+  { q:"早上起床第一件事？", options:["看手機","刷牙","繼續睡"], answer:"A" },
+  { q:"你比較偏向？", options:["理性","感性","隨性"], answer:"C" },
+  { q:"假日你會？", options:["在家","出門","聚會"], answer:"B" },
+  { q:"喜歡哪種天氣？", options:["晴天","陰天","雨天"], answer:"A" },
+  { q:"看電影時？", options:["吃東西","專心看","滑手機"], answer:"B" },
+  { q:"遇到選擇困難？", options:["想很久","問人","直接選"], answer:"C" },
+  { q:"最常用的？", options:["IG","YouTube","LINE"], answer:"A" },
+  { q:"朋友覺得你是？", options:["傾聽者","行動派","氣氛王"], answer:"C" },
+  { q:"只能選一個？", options:["安穩","自由","挑戰"], answer:"B" }
+];
+
+const app = document.getElementById("app");
+
+function showQuiz(){
+  app.innerHTML = '<h1>請完成以下 10 題</h1>' +
+    questions.map((q,i)=>`
+      <div class="q">
+        <strong>Q${i+1}. ${q.q}</strong>
+        ${q.options.map((o,j)=>`
+          <label>
+            <input type="radio" name="q${i}" value="${String.fromCharCode(65+j)}"> 
+            ${String.fromCharCode(65+j)}. ${o}
+          </label>
+        `).join('')}
+      </div>
+    `).join('') +
+    '<button onclick="showResult()">送出</button>';
+}
+
+function showResult(){
+  let score = 0;
+  let html = '<h1>測驗結果</h1>';
+
+  questions.forEach((q,i)=>{
+    const selected = document.querySelector(`input[name=q${i}]:checked`);
+    const userAnswer = selected ? selected.value : '未作答';
+    const isCorrect = userAnswer === q.answer;
+
+    if(isCorrect) score += 10;
+
+    html += `
+      <div class="q">
+        <strong>Q${i+1}. ${q.q}</strong><br>
+        你的答案：<span class="${isCorrect ? 'correct' : 'wrong'}">${userAnswer}</span><br>
+        正確答案：${q.answer}
+      </div>
+    `;
+  });
+
+  html = `<h1>你的分數：${score} / 100</h1>` + html;
+  app.innerHTML = html;
+}
+
+showQuiz();
+</script>
+
+</body>
+</html>
